@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Python 3
+- Python 3.9+
 - [Configured .env file](../../README.md)
 
 ## How to run
