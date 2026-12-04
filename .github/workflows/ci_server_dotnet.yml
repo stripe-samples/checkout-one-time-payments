@@ -16,7 +16,7 @@ jobs:
       matrix:
         runtime:
           - server_type: dotnet
-            server_image: mcr.microsoft.com/dotnet/sdk:8.0
+            server_image: mcr.microsoft.com/dotnet/sdk:10.0
     uses: ./.github/workflows/server_test.yml
     secrets: inherit
     with:
