@@ -102,7 +102,8 @@ def webhook_received():
                 payload=request.data, sig_header=signature, secret=webhook_secret)
             data = event['data']
         except Exception as e:
-            return e
+            print('⚠️  Webhook signature verification failed.')
+            return jsonify(error=str(e)), 400
         # Get the type of webhook event sent - used to check the status of PaymentIntents.
         event_type = event['type']
     else:
