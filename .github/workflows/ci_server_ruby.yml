@@ -18,7 +18,7 @@ jobs:
           - server_type: ruby
             server_image: ruby:latest
           - server_type: ruby
-            server_image: ruby:2.7
+            server_image: ruby:3.0
     uses: ./.github/workflows/server_test.yml
     secrets: inherit
     with:

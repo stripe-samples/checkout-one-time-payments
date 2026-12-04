@@ -18,7 +18,7 @@ jobs:
           - server_type: go
             server_image: golang:latest
           - server_type: go
-            server_image: golang:1.17
+            server_image: golang:1.24
     uses: ./.github/workflows/server_test.yml
     secrets: inherit
     with:

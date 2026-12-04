@@ -26,6 +26,7 @@ if (!$price || $price == 'price_12345') {
   "0.0.1",
   "https://github.com/stripe-samples/checkout-one-time-payments"
 );
+\Stripe\Stripe::setApiVersion('2026-11-18.endive');
 
 // Don't put any keys in code. Use an environment variable (as shown
 // here) or secrets vault to supply keys to your integration.

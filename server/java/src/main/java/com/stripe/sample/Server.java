@@ -29,7 +29,6 @@ import com.stripe.exception.*;
 import com.stripe.net.Webhook;
 import com.stripe.param.checkout.SessionCreateParams;
 import com.stripe.param.checkout.SessionCreateParams.LineItem;
-import com.stripe.param.checkout.SessionCreateParams.PaymentMethodType;
 
 import io.github.cdimascio.dotenv.Dotenv;
 
@@ -49,6 +48,7 @@ public class Server {
         // See https://docs.stripe.com/keys-best-practices and find your
         // keys at https://dashboard.stripe.com/apikeys.
         Stripe.apiKey = dotenv.get("STRIPE_SECRET_KEY");
+        // The Stripe API version is pinned by the stripe-java version in pom.xml.
         Stripe.setAppInfo(
             "stripe-samples/checkout-one-time-payments",
             "0.0.1",

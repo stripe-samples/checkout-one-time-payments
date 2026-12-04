@@ -9,6 +9,7 @@ DotNetEnv.Env.Load();
 //
 // See https://docs.stripe.com/keys-best-practices and find your
 // keys at https://dashboard.stripe.com/apikeys.
+// The Stripe API version is pinned by the Stripe.net version in server.csproj.
 StripeConfiguration.ApiKey = Environment.GetEnvironmentVariable("STRIPE_SECRET_KEY");
 
 StripeConfiguration.AppInfo = new AppInfo
@@ -84,7 +85,8 @@ app.MapPost("/create-checkout-session", async (IOptions<StripeOptions> stripeOpt
 
     var service = new SessionService();
     var session = await service.CreateAsync(options);
-    return Results.Redirect(session.Url);
+    context.Response.Headers.Location = session.Url;
+    return Results.StatusCode(StatusCodes.Status303SeeOther);
 });
 
 app.MapPost("webhook", async (IOptions<StripeOptions> stripeOptions, HttpContext context) =>
