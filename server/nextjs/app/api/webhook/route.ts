@@ -6,18 +6,21 @@ export async function POST(request: NextRequest) {
   const body = await request.text();
   const signature = request.headers.get("stripe-signature");
 
+  if (!process.env.STRIPE_WEBHOOK_SECRET || !signature) {
+    return NextResponse.json(
+      { error: "Missing STRIPE_WEBHOOK_SECRET or stripe-signature header" },
+      { status: 400 }
+    );
+  }
+
   let event: Stripe.Event;
 
   try {
-    if (process.env.STRIPE_WEBHOOK_SECRET && signature) {
-      event = stripe.webhooks.constructEvent(
-        body,
-        signature,
-        process.env.STRIPE_WEBHOOK_SECRET
-      );
-    } else {
-      event = JSON.parse(body) as Stripe.Event;
-    }
+    event = stripe.webhooks.constructEvent(
+      body,
+      signature,
+      process.env.STRIPE_WEBHOOK_SECRET
+    );
   } catch (err) {
     console.error("Webhook signature verification failed:", err);
     return NextResponse.json(
@@ -26,8 +29,15 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  if (event.type === "checkout.session.completed") {
-    console.log("Payment received!");
+  if (
+    event.type === "checkout.session.completed" ||
+    event.type === "checkout.session.async_payment_succeeded"
+  ) {
+    const session = event.data.object as Stripe.Checkout.Session;
+    // Delayed payment methods complete the session before the funds arrive.
+    if (session.payment_status === "paid") {
+      console.log("Payment received!");
+    }
   }
 
   return NextResponse.json({ received: true });
