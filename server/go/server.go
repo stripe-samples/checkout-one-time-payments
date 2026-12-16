@@ -12,10 +12,10 @@ import (
 	"strconv"
 
 	"github.com/joho/godotenv"
-	"github.com/stripe/stripe-go/v84"
-	"github.com/stripe/stripe-go/v84/checkout/session"
-	"github.com/stripe/stripe-go/v84/price"
-	"github.com/stripe/stripe-go/v84/webhook"
+	"github.com/stripe/stripe-go/v87"
+	"github.com/stripe/stripe-go/v87/checkout/session"
+	"github.com/stripe/stripe-go/v87/price"
+	"github.com/stripe/stripe-go/v87/webhook"
 )
 
 func main() {
@@ -31,6 +31,7 @@ func main() {
 	// See https://docs.stripe.com/keys-best-practices and find your
 	// keys at https://dashboard.stripe.com/apikeys.
 	stripe.Key = os.Getenv("STRIPE_SECRET_KEY")
+	// The Stripe API version is pinned by the stripe-go version in go.mod.
 
 	// For sample support and debugging, not required for production:
 	stripe.SetAppInfo(&stripe.AppInfo{

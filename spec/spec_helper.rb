@@ -107,6 +107,7 @@ end
 
 Dotenv.load
 Stripe.api_key = ENV['STRIPE_SECRET_KEY']
+Stripe.api_version = '2026-11-18.endive'
 SERVER_URL = ENV.fetch('SERVER_URL', 'http://localhost:4242')
 
 def get(path, *args, **kwargs)

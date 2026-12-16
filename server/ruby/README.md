@@ -3,7 +3,7 @@
 A [Sinatra](http://sinatrarb.com/) implementation.
 
 ## Requirements
-* Ruby v2.4.5+
+* Ruby v3.0+
 * [Configured .env file](../../README.md)
 
 ## How to run

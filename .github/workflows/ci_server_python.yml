@@ -18,7 +18,7 @@ jobs:
           - server_type: python
             server_image: python:latest
           - server_type: python
-            server_image: python:3.8
+            server_image: python:3.9
     uses: ./.github/workflows/server_test.yml
     secrets: inherit
     with:

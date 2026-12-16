@@ -20,6 +20,8 @@ stripe.set_app_info(
     version='0.0.1',
     url='https://github.com/stripe-samples/checkout-one-time-payments')
 
+stripe.api_version = '2026-11-18.endive'
+
 # Don't put any keys in code. Use an environment variable (as shown
 # here) or secrets vault to supply keys to your integration.
 #
@@ -52,7 +54,7 @@ def get_publishable_key():
 def get_checkout_session():
     id = request.args.get('sessionId')
     checkout_session = stripe.checkout.Session.retrieve(id)
-    return jsonify(checkout_session)
+    return jsonify(checkout_session.to_dict())
 
 
 @app.route('/create-checkout-session', methods=['POST'])
@@ -100,7 +102,8 @@ def webhook_received():
                 payload=request.data, sig_header=signature, secret=webhook_secret)
             data = event['data']
         except Exception as e:
-            return e
+            print('⚠️  Webhook signature verification failed.')
+            return jsonify(error=str(e)), 400
         # Get the type of webhook event sent - used to check the status of PaymentIntents.
         event_type = event['type']
     else:

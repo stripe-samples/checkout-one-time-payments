@@ -8,7 +8,7 @@ gem 'dotenv'
 gem 'rspec'
 gem 'rest-client'
 gem 'byebug'
-gem 'stripe'
+gem 'stripe', '21.1.0'
 
 gem 'selenium-webdriver'
 gem 'capybara'
